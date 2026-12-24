@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate the guided-meditation audio matrix for Mindfulness Practice.
+Generate the guided-meditation audio matrix for LahLah Zen.
 
 Sessions:
   original     -> from Resources/transcript.txt (timestamped). FLEXIBLE length:

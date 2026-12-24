@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this app is
 
-A native iOS (iPhone) SwiftUI app for practicing mindfulness. The **Practice** tab plays a
+**LahLah Zen**: a native iOS (iPhone) SwiftUI app for practicing mindfulness. The **Practice** tab plays a
 bundled guided-meditation voiceover behind one of 6 animated backdrops (`Backdrops.swift`),
 with a scrubber, a Start ⇄ Stop toggle (Start becomes Stop while a session runs; Stop resets to
 Start) and Pause ⇄ Resume. Audio **continues when the phone locks / the
@@ -33,6 +33,18 @@ streaming tracks have no `assetURL` and can't play) or the user's own files impo
 `fileImporter` into Documents (`ImportedMusic`; Documents is also exposed in Files/Finder via
 `UIFileSharingEnabled`). Selection is a `MusicChoice` key; a missing choice falls back to the
 first bundled track. Volume default 50%; music fades over the last 8 s. No login, no backend, no data collection — everything plays locally.
+
+### Name and icon
+
+Renamed from "Zen Mindfulness Practice" to **LahLah Zen** in 1.3 (25 Dec 2026), together with the folder
+(`lahlahzenapp`; `mindfulnessapp` is a symlink to it) and the repo (`alfredang/lahlahzenapp`; Android is
+`alfredang/lahlahzenapp_android`). Only what people see changed: keep the bundle ID
+`com.alfredang.mindfulnesspractice`, the Xcode target `MindfulnessPractice`, the profile name
+"Mindfulness App Store" and every `pref.*` key. "Mindfulness Practice" is still the name of the first
+*session*, not of the app.
+
+`swift scripts/icon/make_icon.swift` draws the LahLah family icon (paper, white disc, ember ring, lotus)
+for iOS, Android and Google Play. Edit the script, not the PNGs.
 
 ### Regenerating the audio
 
@@ -111,6 +123,12 @@ the repo root (template: `.claude/skills/app-store-submission/.env.example`). Th
 **iPhone-only** app (`TARGETED_DEVICE_FAMILY = 1`) with no account system, so the
 account-deletion (5.1.1(v)) rejection rule does not apply; App Store screenshots must be real
 captures of the practice screen.
+
+**Local release (used for 1.2 and 1.3; needs Xcode 27).** Archive with `CODE_SIGNING_ALLOWED=NO`, ad-hoc sign the
+archived app with its real entitlements, then export with `ExportOptions.local.plist` (profile "LahLah Zen App
+Store", certificate F898BZM6LL in `tia-signing.keychain-db`). `ExportOptions.plist` and the "Mindfulness App Store"
+profile are for CI only. Commit the release with `[skip ci]`: otherwise the push builds again and replaces the
+submitted build. App Store screenshots live in `ci/screenshots/APP_IPHONE_67/`.
 
 ## CI/CD — auto-release on push
 

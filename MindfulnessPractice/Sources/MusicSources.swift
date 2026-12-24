@@ -38,8 +38,8 @@ struct ResolvedMusic: Equatable {
 }
 
 /// The user's own audio files (MP3, M4A, WAV…). They live in the app's Documents
-/// folder, which is also visible in the Files app ("On My iPhone › Mindfulness
-/// Practice") and Finder file sharing, so files dropped in there show up too.
+/// folder, which is also visible in the Files app ("On My iPhone › LahLah
+/// Zen") and Finder file sharing, so files dropped in there show up too.
 enum ImportedMusic {
     static let audioExtensions: Set<String> = ["mp3", "m4a", "aac", "wav", "aif", "aiff", "caf", "flac"]
 

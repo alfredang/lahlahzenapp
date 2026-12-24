@@ -1,9 +1,11 @@
 import SwiftUI
 
 /// About tab — app summary, developer (Tertiary Infotech Academy) with a website
-/// link, and the build version. Styled to match the app's zen palette.
+/// link, the privacy and terms pages, and the build version. Styled to match the app's zen palette.
 struct AboutView: View {
     private let developerURL = URL(string: "https://www.tertiaryinfotech.com")!
+    private let privacyURL = URL(string: "https://www.tertiaryinfotech.com/privacy")!
+    private let termsURL = URL(string: "https://www.tertiaryinfotech.com/terms")!
 
     private var versionString: String {
         let info = Bundle.main.infoDictionary
@@ -24,7 +26,7 @@ struct AboutView: View {
 
                     card {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Mindfulness Practice")
+                            Text("LahLah Zen")
                                 .font(.system(.title3, design: .rounded).weight(.bold))
                                 .foregroundStyle(Theme.ink)
                             Text("A quiet space for guided breath meditation. Press play, follow the soothing voice and the gently breathing light, and let each session bring you back to calm — choose your length, a calming animated background, and soft background music — our own soundtracks or your own songs.")
@@ -48,17 +50,11 @@ struct AboutView: View {
 
                                 Divider().overlay(Color.white.opacity(0.12))
 
-                                Link(destination: developerURL) {
-                                    HStack(spacing: 12) {
-                                        Image(systemName: "globe")
-                                            .foregroundStyle(Theme.accent)
-                                            .frame(width: 26)
-                                        Text("tertiaryinfotech.com")
-                                            .font(.system(.body, design: .rounded))
-                                            .foregroundStyle(Theme.accent)
-                                    }
-                                    .padding(.vertical, 14)
-                                }
+                                linkRow("globe", "tertiaryinfotech.com", developerURL)
+                                Divider().overlay(Color.white.opacity(0.12))
+                                linkRow("lock.fill", "Privacy Policy", privacyURL)
+                                Divider().overlay(Color.white.opacity(0.12))
+                                linkRow("doc.text.fill", "Terms of Use", termsURL)
                             }
                         }
                     }
@@ -86,6 +82,22 @@ struct AboutView: View {
                 }
                 .padding(22)
             }
+        }
+    }
+
+    private func linkRow(_ icon: String, _ title: String, _ url: URL) -> some View {
+        Link(destination: url) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 26)
+                Text(title)
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(Theme.accent)
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
         }
     }
 

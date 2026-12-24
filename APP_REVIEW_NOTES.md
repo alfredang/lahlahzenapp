@@ -18,7 +18,8 @@ locked the device, and the old Notes field didn't mention the feature.
 ## App Review Information → Notes (paste verbatim)
 
 ```
-iPhone-only guided mindfulness meditation app. No login or account required; all content
+LahLah Zen (formerly Zen Mindfulness Practice) is an iPhone-only guided mindfulness meditation
+app. No login or account required; all content
 plays locally and no data is collected.
 
 Re: Guideline 2.5.4 (background audio). The app's core feature is a GUIDED MEDITATION

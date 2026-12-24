@@ -6,8 +6,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.3"
+    CURRENT_PROJECT_VERSION: "2612241730"
 targets:
   MindfulnessPractice:
     type: application
@@ -24,7 +24,7 @@ targets:
     info:
       path: MindfulnessPractice/Info.plist
       properties:
-        CFBundleDisplayName: Mindfulness Practice
+        CFBundleDisplayName: LahLah Zen
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleIconName: AppIcon

@@ -1,13 +1,15 @@
-# Mindfulness
+# LahLah Zen
 
-A native iOS app for practicing mindfulness — **4 guided meditations** in **4 voices** (English
+**LahLah Zen** (formerly Zen Mindfulness Practice) is a native iOS app for practicing mindfulness — **4 guided meditations** in **4 voices** (English
 female/male and 中文 female/male), playing locally on your iPhone behind one of **6 calm animated
 backdrops**. Pick a **session** and **length**, choose your **voice**, and play **background music**
 — two bundled soundtracks, a song from your Apple Music library, or your own MP3s — with a volume
 control. A single Start ⇄ Stop button plus Pause / Resume and a scrubber drive the session. Playback **keeps running when the phone is locked**. No account,
 no network, no data collection.
 
-![Mindfulness — practice screen](screenshot.png)
+![LahLah Zen — practice screen](screenshot.png)
+
+[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/app/id6782172209)
 
 ## Tech Stack
 
@@ -41,7 +43,21 @@ no network, no data collection.
 - ▶️ **Start ⇄ Stop** toggle plus **Pause / Resume**, with a draggable progress scrubber
 - 📱 **iPhone-only**, portrait, fully offline — nothing leaves the device
 
+## App icon
+
+The icon belongs to the LahLah family: cream paper, a white disc, an ember ring and a lotus. It is drawn by
+[`scripts/icon/make_icon.swift`](scripts/icon/make_icon.swift), which also writes the Android and Google Play
+icons when [`lahlahzenapp_android`](https://github.com/alfredang/lahlahzenapp_android) sits at
+`../../Android/lahlahzenapp`. Edit the script, not the PNGs:
+
+```bash
+swift scripts/icon/make_icon.swift
+```
+
 ## Architecture
+
+> The Xcode project, target and bundle ID keep the original `MindfulnessPractice` name, so installed
+> copies update in place.
 
 Swift files under [`MindfulnessPractice/Sources/`](MindfulnessPractice/Sources/):
 
@@ -59,7 +75,7 @@ Swift files under [`MindfulnessPractice/Sources/`](MindfulnessPractice/Sources/)
 | `Backdrops.swift` | The 6 backdrops (`Backdrop` enum + `BackdropView`); Canvas + `TimelineView` |
 | `MoodAnimationView.swift` | The Aurora backdrop (drifting colour fields + rising motes) |
 | `FeedbackView.swift` | Feedback tab |
-| `AboutView.swift` | About tab (version, credits) |
+| `AboutView.swift` | About tab (developer, privacy, terms, version) |
 | `Theme.swift` | Central color palette (zen sage) |
 
 Playback is driven by hardware time (`AVAudioPlayer.play(atTime:)`), not a foreground `Timer`, so
@@ -104,7 +120,7 @@ comes from [`CHANGELOG.md`](CHANGELOG.md).
 > workflow's **iOS SDK guard** warns on older SDKs now and blocks the upload from 1 April 2027.
 > Until the runner ships Xcode 27, release from a Mac with Xcode 27 (archive → export with
 > [`ExportOptions.plist`](ExportOptions.plist) → `altool` upload → submit via the ASC API).
-> Version 1.2 (build 2612051432) was built this way with the iOS 27.2 SDK.
+> Versions 1.2 and 1.3 were built this way, with [`ExportOptions.local.plist`](ExportOptions.local.plist) for 1.3.
 
 ## Acknowledgements
 
