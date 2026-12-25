@@ -43,11 +43,13 @@ struct ResolvedMusic: Equatable {
 enum ImportedMusic {
     static let audioExtensions: Set<String> = ["mp3", "m4a", "aac", "wav", "aif", "aiff", "caf", "flac"]
 
-    enum ImportError: LocalizedError {
+    enum ImportError: Error {
         case unplayable(String)
-        var errorDescription: String? {
+        func message(in language: AppLanguage) -> String {
             switch self {
-            case .unplayable(let name): "“\(name)” isn’t an audio file this iPhone can play."
+            case .unplayable(let name):
+                language.t("“\(name)” isn’t an audio file this iPhone can play.",
+                           "这台 iPhone 无法播放“\(name)”。")
             }
         }
     }

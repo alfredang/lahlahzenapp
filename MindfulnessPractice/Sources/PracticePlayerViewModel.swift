@@ -1,12 +1,36 @@
 import AVFoundation
 import Foundation
 
+/// Why the chosen soundtrack can't play (worded by the view in the app's language).
+enum MusicProblem: Equatable {
+    case copyProtected(String)
+    case unplayable(String)
+
+    func message(in language: AppLanguage) -> String {
+        switch self {
+        case .copyProtected(let title):
+            language.t("“\(title)” can’t be played here — Apple Music streaming songs are copy-protected. Pick a song you own, or another soundtrack.",
+                       "无法在此播放“\(title)”——Apple Music 串流歌曲受版权保护。请选择你已购买的歌曲，或其他配乐。")
+        case .unplayable(let title):
+            language.t("Couldn’t play “\(title)”.", "无法播放“\(title)”。")
+        }
+    }
+}
+
+/// The running time, on its own so that only the scrubber redraws five times a second.
+/// Publishing it from the view model redrew the whole screen, and an open toolbar menu
+/// (the clock, the practice list) then lost taps while a session was running.
+@MainActor
+final class PlaybackClock: ObservableObject {
+    @Published fileprivate(set) var time: Double = 0
+}
+
 /// Drives playback for the currently-selected session + voice.
 ///
 /// Playback is scheduled on the audio-device clock (`play(atTime:)`) rather than a
 /// `Timer`, so the experience keeps running unbroken when the phone locks or the
-/// app is suspended — including the closing "wake-up" of a flexible session, which
-/// is scheduled to land exactly at the chosen length. The `Timer` only updates the
+/// app is suspended — including the closing words or bell, which are scheduled
+/// to end exactly at the chosen length. The `Timer` only updates the
 /// on-screen scrubber while the app is in the foreground.
 @MainActor
 final class PracticePlayerViewModel: ObservableObject {
@@ -14,23 +38,32 @@ final class PracticePlayerViewModel: ObservableObject {
     /// True from Start until Stop (or the session ends) — including while paused.
     /// Drives the Start ⇄ Stop button.
     @Published private(set) var isSessionActive = false
-    @Published var currentTime: Double = 0
+    let clock = PlaybackClock()
+    private var currentTime: Double {
+        get { clock.time }
+        set { clock.time = newValue }
+    }
     @Published private(set) var sessionLength: Double = 0
     @Published var audioMissing = false
-    @Published var musicError: String?
+    @Published private(set) var musicProblem: MusicProblem?
 
-    private var introPlayer: AVAudioPlayer?   // intro clip (flexible) or the whole clip (fixed)
-    private var outroPlayer: AVAudioPlayer?   // closing wake-up clip (flexible only)
+    private var introPlayer: AVAudioPlayer?   // opening clip (or bell)
+    private var outroPlayer: AVAudioPlayer?   // closing clip (or bell)
+    /// Loops silence from Start to Stop, so iOS never suspends the app in the long quiet
+    /// stretches of a session (above all Meditation with the music off) before the closing.
+    private let keepAlivePlayer = PracticePlayerViewModel.makeSilence()
     private var musicPlayer: AVAudioPlayer?
     private var introDuration: Double = 0
     private var outroDuration: Double = 0
 
-    private var session = Catalog.sessions[0]
+    private var loadedClip: String?
     private var preferredLength: Double = 10 * 60
     private var musicVolumePref = 0.5
     /// Music-only mode: narration is muted (kept running silently so toggling back
     /// mid-session drops straight into the right place) and the music plays fuller.
-    private var musicOnly = false
+    private var narrationMuted = false
+    /// No voice to sit beneath (music only, or a practice without narration).
+    private var musicIsAlone = false
     private var loadedMusicKey: String?
     private var resumeAfterInterruption = false
 
@@ -38,7 +71,7 @@ final class PracticePlayerViewModel: ObservableObject {
     private var anchorDate: Date?
     private var anchorElapsed: Double = 0
 
-    private let minGap: Double = 30        // shortest mid-session silence we allow
+    private let minGap: Double = 5         // shortest mid-session silence we allow
     private let musicFadeOut: Double = 8   // music fades over the final seconds
 
     init() {
@@ -48,33 +81,35 @@ final class PracticePlayerViewModel: ObservableObject {
 
     // MARK: - Configuration (driven by PracticeSettings via the View)
 
-    /// Load the audio for a session + voice. Stops any current playback.
-    func load(session: MeditationSession, voice: Voice, preferredLength: Double) {
-        stop()
-        self.session = session
-        self.preferredLength = preferredLength
-
-        introPlayer = makePlayer(named: session.introResource(for: voice))
-        introDuration = introPlayer?.duration ?? 0
-
-        if let outroName = session.outroResource(for: voice) {
-            outroPlayer = makePlayer(named: outroName)
-            outroDuration = outroPlayer?.duration ?? 0
-        } else {
-            outroPlayer = nil
-            outroDuration = 0
+    /// Load the audio for a session + voice. A new recording stops any current playback;
+    /// a new length for the same one is applied in place, even mid-session.
+    func load(session: MeditationSession, voice: Voice, length: Double) {
+        let clip = session.introResource(for: voice)
+        if clip == loadedClip {
+            setLength(length)
+            return
         }
+        stop()
+        loadedClip = clip
+        preferredLength = length
 
-        audioMissing = (introPlayer == nil)
+        introPlayer = makePlayer(named: clip)
+        introDuration = introPlayer?.duration ?? 0
+        outroPlayer = makePlayer(named: session.outroResource(for: voice))
+        outroDuration = outroPlayer?.duration ?? 0
+
+        audioMissing = (introPlayer == nil || outroPlayer == nil)
         applyNarrationVolume()
         recomputeSessionLength()
-        currentTime = 0
     }
 
-    func setPreferredLength(_ length: Double) {
+    private func setLength(_ length: Double) {
+        guard length != preferredLength else { return }
+        let now = isPlaying ? clampedNow() : currentTime
         preferredLength = length
         recomputeSessionLength()
-        if currentTime > sessionLength { seek(to: sessionLength) }
+        // Already past the new end: go straight to the closing rather than cutting off.
+        if isSessionActive { seek(to: min(now, sessionLength - outroDuration)) }
     }
 
     // MARK: - Background music
@@ -87,7 +122,7 @@ final class PracticePlayerViewModel: ObservableObject {
             musicPlayer?.stop()
             musicPlayer = nil
             loadedMusicKey = nil
-            musicError = nil
+            musicProblem = nil
             return
         }
         if music.key != loadedMusicKey || musicPlayer == nil {
@@ -107,27 +142,29 @@ final class PracticePlayerViewModel: ObservableObject {
         musicPlayer?.volume = musicLevel
     }
 
-    /// Switch music-only mode. Takes effect immediately, even mid-session.
-    func setMusicOnly(_ on: Bool) {
-        musicOnly = on
+    /// `narrationMuted`: music only. `musicIsAlone`: no voice is heard, so the music plays
+    /// fuller. Takes effect immediately, even mid-session.
+    func setMix(narrationMuted: Bool, musicIsAlone: Bool) {
+        self.narrationMuted = narrationMuted
+        self.musicIsAlone = musicIsAlone
         applyNarrationVolume()
         musicPlayer?.volume = musicLevel
     }
 
     private func applyNarrationVolume() {
-        let v: Float = musicOnly ? 0 : 1
+        let v: Float = narrationMuted ? 0 : 1
         introPlayer?.volume = v
         outroPlayer?.volume = v
     }
 
     /// Background music sits gently beneath the voice: a 0...1 user setting scaled
-    /// into a quiet ceiling so it never overpowers the narration. With the narration
-    /// off (music only) it plays at a fuller level.
-    private var musicLevel: Float { Float(musicVolumePref) * (musicOnly ? 0.9 : 0.45) }
+    /// into a quiet ceiling so it never overpowers the narration. On its own it plays
+    /// at a fuller level.
+    private var musicLevel: Float { Float(musicVolumePref) * (musicIsAlone ? 0.9 : 0.45) }
 
     private func loadMusic(_ music: ResolvedMusic) {
         guard let url = music.url else {
-            musicError = "“\(music.title)” can’t be played here — Apple Music streaming songs are copy-protected. Pick a song you own, or another soundtrack."
+            musicProblem = .copyProtected(music.title)
             return
         }
         do {
@@ -135,9 +172,9 @@ final class PracticePlayerViewModel: ObservableObject {
             player.volume = musicLevel
             player.prepareToPlay()
             musicPlayer = player
-            musicError = nil
+            musicProblem = nil
         } catch {
-            musicError = "Couldn’t play “\(music.title)”."
+            musicProblem = .unplayable(music.title)
         }
     }
 
@@ -161,6 +198,7 @@ final class PracticePlayerViewModel: ObservableObject {
         guard introPlayer != nil, !isPlaying else { return }
         if currentTime >= sessionLength - 0.3 { currentTime = 0 }
         try? AVAudioSession.sharedInstance().setActive(true)
+        keepAlivePlayer?.play()
         schedule(from: currentTime)
         isPlaying = true
         isSessionActive = true
@@ -173,6 +211,7 @@ final class PracticePlayerViewModel: ObservableObject {
         introPlayer?.pause()
         outroPlayer?.pause()
         musicPlayer?.pause()
+        keepAlivePlayer?.pause()
         isPlaying = false
         ticker?.invalidate()
     }
@@ -181,6 +220,7 @@ final class PracticePlayerViewModel: ObservableObject {
         introPlayer?.stop()
         outroPlayer?.stop()
         musicPlayer?.stop()
+        keepAlivePlayer?.stop()
         introPlayer?.currentTime = 0
         outroPlayer?.currentTime = 0
         ticker?.invalidate()
@@ -211,24 +251,18 @@ final class PracticePlayerViewModel: ObservableObject {
         let base = intro.deviceCurrentTime + 0.2
         let outroStart = sessionLength - outroDuration
 
-        // Voice
-        if outroPlayer == nil {
-            // Fixed session: one clip spans the whole session.
-            intro.currentTime = min(t, max(intro.duration - 0.05, 0))
+        // Opening, then (after the silence) the closing.
+        if t < introDuration {
+            intro.currentTime = t
             intro.play(atTime: base)
-        } else {
-            if t < introDuration {
-                intro.currentTime = t
-                intro.play(atTime: base)
-            }
-            if let outro = outroPlayer {
-                if t <= outroStart {
-                    outro.currentTime = 0
-                    outro.play(atTime: base + (outroStart - t))
-                } else {
-                    outro.currentTime = min(t - outroStart, max(outro.duration - 0.05, 0))
-                    outro.play(atTime: base)
-                }
+        }
+        if let outro = outroPlayer {
+            if t <= outroStart {
+                outro.currentTime = 0
+                outro.play(atTime: base + (outroStart - t))
+            } else {
+                outro.currentTime = min(t - outroStart, max(outro.duration - 0.05, 0))
+                outro.play(atTime: base)
             }
         }
 
@@ -244,13 +278,20 @@ final class PracticePlayerViewModel: ObservableObject {
     // MARK: - Internals
 
     private func recomputeSessionLength() {
-        switch session.lengthMode {
-        case .fixed:
-            sessionLength = max(introDuration, 1)
-        case .flexible:
-            let floorLen = introDuration + outroDuration + minGap
-            sessionLength = max(preferredLength, floorLen)
-        }
+        sessionLength = max(preferredLength, introDuration + outroDuration + minGap)
+    }
+
+    /// Two seconds of silence as an in-memory WAV, looping until stopped.
+    private static func makeSilence() -> AVAudioPlayer? {
+        let rate: UInt32 = 8_000, bytes: UInt32 = rate * 2 * 2   // 16-bit mono
+        var wav = Data()
+        func put<T: FixedWidthInteger>(_ v: T) { withUnsafeBytes(of: v.littleEndian) { wav.append(contentsOf: $0) } }
+        wav.append(contentsOf: Array("RIFF".utf8)); put(36 + bytes); wav.append(contentsOf: Array("WAVEfmt ".utf8))
+        put(UInt32(16)); put(UInt16(1)); put(UInt16(1)); put(rate); put(rate * 2); put(UInt16(2)); put(UInt16(16))
+        wav.append(contentsOf: Array("data".utf8)); put(bytes); wav.append(Data(count: Int(bytes)))
+        let player = try? AVAudioPlayer(data: wav)
+        player?.numberOfLoops = -1
+        return player
     }
 
     private func makePlayer(named name: String) -> AVAudioPlayer? {

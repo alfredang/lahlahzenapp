@@ -11,6 +11,12 @@ Sessions:
   awareness5   -> en-Heidi_5 Minute Awareness of Breath.txt (plain, ~5 min)
   sitting10    -> "Just Sitting" (embedded below, ~10 min). TIMELINE-placed: each
                   section starts at its scripted timestamp; closes with the bell.
+  meditation   -> no narration: an opening and a closing bell (`meditation-intro`
+                  / `-outro`), shared by the 10/20/30/60-minute Meditation practices.
+
+Every guided recording is delivered as an `intro` + `outro` pair, split in the quiet
+gap before its closing (see split_clip). The app puts a variable silence between them,
+so the clock works for every practice and the ending lands exactly on the chosen length.
 
 Bell: a struck meditation bell synthesised from inharmonic partials (see
 bell_wav). It is mixed in AFTER the voice is mastered, so the voice's slow-down,
@@ -23,12 +29,12 @@ Voices:
   zh-f  中文 female      (Apple)   -> say Tingting (Mandarin)
   zh-m  中文 male        (Apple)   -> say "Eddy (Chinese (China mainland))"
 
-Output: MindfulnessPractice/Resources/audio/<session>-<voice>[-intro|-outro].m4a
+Output: MindfulnessPractice/Resources/audio/<session>-<voice>-intro|-outro.m4a
 Resumable: existing outputs are skipped (pass --force to rebuild the named
 session). TTS chunks are cached by text hash in build/audiowork, so a rebuild
 only re-synthesises lines that changed.
 
-Usage: generate_audio.py [all|original|awareness10|awareness5|sitting10|bell] [--force]
+Usage: generate_audio.py [all|original|awareness10|awareness5|sitting10|meditation|bell] [--force]
 """
 import os, re, subprocess, sys, hashlib, wave
 
@@ -389,7 +395,7 @@ SITTING_EN = [
  (105, [
   "Notice the sounds in the room, or outside it... You don't need to shut them out or label them. Let sounds arrive and fade on their own.",
   "Notice the contact of your body with the seat... the air against your skin... the quiet rhythm of breathing happening all by itself.",
-  "For these ten minutes, nothing needs to be improved, solved, or achieved. Just sitting is enough.",
+  "For this practice, nothing needs to be improved, solved, or achieved. Just sitting is enough.",
  ]),
  (255, [
   "If you notice your mind has drifted off into plans, memories, or commentary, there's no mistake here. That's simply what minds do.",
@@ -417,7 +423,7 @@ SITTING_ZH = [
  (105, [
   "留意房间里，或房间外的声音……你不需要把它们隔绝，也不需要为它们命名。让声音，自己来，自己去。",
   "留意身体与座位的接触……空气轻拂皮肤的感觉……还有呼吸那安静的节奏，它自己在进行着。",
-  "在这十分钟里，没有什么需要改进、解决或达成。只是坐着，就已足够。",
+  "在这段时间里，没有什么需要改进、解决或达成。只是坐着，就已足够。",
  ]),
  (255, [
   "如果你发现心念飘到了计划、回忆或评论之中，这里没有错误。这只是心的本性。",
@@ -481,25 +487,58 @@ def gen_original():
             build_clip(outro_lines, [4.0,0], out(op), v, lead=0.6, tail=2.0)
         print("built", ip, op, round(dur(out(ip)),1), round(dur(out(op)),1))
 
+FULL = os.path.join(WORK, "full")   # un-split recordings
+os.makedirs(FULL, exist_ok=True)
+def full(name): return os.path.join(FULL, name + ".m4a")
+
+def split_clip(name, from_end, tail=4.0):
+    """Split full/<name>.m4a into <name>-intro / -outro in the pause before its closing.
+    from_end: which pause, counted back from the last one between two spoken lines
+    (1 = before the last line). The long trailing silence is trimmed to `tail` seconds.
+    Stream copy, so the voice is not re-encoded."""
+    src = full(name)
+    log = subprocess.run(["ffmpeg","-hide_banner","-i",src,"-af","silencedetect=noise=-45dB:d=3.5","-f","null","-"],
+                         capture_output=True, text=True).stderr
+    gaps = [(float(e)-float(d), float(e)) for e, d in
+            re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]
+    end = total = dur(src)
+    if gaps and gaps[-1][1] > total - 0.2:          # trailing silence
+        end = min(total, gaps.pop()[0] + tail)
+    q0, q1 = gaps[-from_end]
+    run(["ffmpeg","-y","-i",src,"-t",f"{q0 + 2.0:.3f}","-c","copy","-movflags","+faststart",out(name+"-intro")])
+    run(["ffmpeg","-y","-ss",f"{q1 - 0.6:.3f}","-i",src,"-t",f"{end - q1 + 0.6:.3f}","-c","copy","-movflags","+faststart",out(name+"-outro")])
+    print("split", name, round(dur(out(name+"-intro")),1), "+", round(dur(out(name+"-outro")),1))
+
+def gen_meditation():
+    if done("meditation-intro") and done("meditation-outro"):
+        print("skip meditation"); return
+    if not os.path.exists(BELL): bell_wav()
+    for part, lead in (("intro", 0.5), ("outro", 0.1)):
+        run(["ffmpeg","-y","-i",BELL,"-af",f"adelay={int(lead*1000)}:all=1","-c:a","aac","-b:a","96k",
+             "-movflags","+faststart",out(f"meditation-{part}")])
+        print("built", f"meditation-{part}", round(dur(out(f"meditation-{part}")),1))
+
 def gen_plain(session, en_file, zh_list, en_pause, zh_pause):
     en_sents = load_plain(en_file)
     for v in VOICES:
         name = f"{session}-{v}"
-        if done(name): print("skip", name); continue
+        if done(name+"-intro") and done(name+"-outro"): print("skip", name); continue
+        if os.path.exists(full(name)): split_clip(name, from_end=2); continue
         zh = v.startswith("zh")
         sents = zh_list if zh else en_sents
         pause = zh_pause if zh else en_pause
         bell_idx = next((i for i,s in enumerate(sents) if ("bell" in s.lower() or "钟声" in s)), None)
         gaps = [pause]*len(sents)
-        build_clip(sents, gaps, out(name), v, lead=1.0, tail=8.0, bell_before=bell_idx)
-        print("built", name, round(dur(out(name)),1))
+        build_clip(sents, gaps, full(name), v, lead=1.0, tail=8.0, bell_before=bell_idx)
+        split_clip(name, from_end=2)              # the closing starts with the bell line
 
 def gen_sitting():
     for v in VOICES:
         name = f"sitting10-{v}"
-        if done(name): print("skip", name); continue
-        build_timeline(SITTING_ZH if v.startswith("zh") else SITTING_EN, out(name), v)
-        print("built", name, round(dur(out(name)),1))
+        if done(name+"-intro") and done(name+"-outro"): print("skip", name); continue
+        if not os.path.exists(full(name)):
+            build_timeline(SITTING_ZH if v.startswith("zh") else SITTING_EN, full(name), v)
+        split_clip(name, from_end=1)
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -516,6 +555,9 @@ if __name__ == "__main__":
                 for suffix in ("", "-intro", "-outro"):
                     p = out(f"{pre}-{v}{suffix}")
                     if os.path.exists(p): os.remove(p)
+                if os.path.exists(full(f"{pre}-{v}")): os.remove(full(f"{pre}-{v}"))
+    if which in ("all","meditation"): gen_meditation()
+    if which == "meditation": sys.exit(0)
     ensure_en_voices()
     if which in ("all","original"): gen_original()
     if which in ("all","awareness10"):

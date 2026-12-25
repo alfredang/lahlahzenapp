@@ -9,82 +9,125 @@
 /* Begin PBXBuildFile section */
 		00B849A3589A64A7AB1B348B /* MoodAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C627630C9131D2B31DC3C526 /* MoodAnimationView.swift */; };
 		0CEF8665638170BB2C521658 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2223B9744D7100B2A08644 /* FeedbackView.swift */; };
-		1A927A2084A1C747F6290716 /* awareness10-en-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B02F1B7ABF69635FC669FA53 /* awareness10-en-m.m4a */; };
 		1BFD926BACB01103AB50C793 /* PracticePlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC0A126CBE12C3FB013BF2B /* PracticePlayerViewModel.swift */; };
+		1CF91236D6624BEF8953F23C /* awareness5-zh-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 065D459C6C64BDCECACDCF51 /* awareness5-zh-f-outro.m4a */; };
+		1DD757B598FEE702D68670F1 /* awareness10-zh-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 47F75C2EBE48F6D2AEE31CFC /* awareness10-zh-m-intro.m4a */; };
 		22DC2FE5B44B510DD591A581 /* original-zh-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 63E1D8D07742980828F55AC2 /* original-zh-m-intro.m4a */; };
-		2755D66F8BFA6F6DACDB81C7 /* sitting10-en-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E0CB9B4FE063C41EB7293A5B /* sitting10-en-m.m4a */; };
+		22F0357F4230D4387E1F0CD2 /* awareness10-zh-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0E313204AFF1F0148BDA451E /* awareness10-zh-m-outro.m4a */; };
+		234824B56D29AF6EE0CB4E0F /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D227470BF102744580C44F5 /* Language.swift */; };
+		23A04EEC728BDDCD519DE440 /* awareness10-en-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 48D5E67FD8DB71131DE4EB5D /* awareness10-en-m-intro.m4a */; };
 		28314667A1BE8619C8BC2786 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E3187FB43814B41E66F6D /* Catalog.swift */; };
+		2AA95486EDE93ECC4FBFE568 /* sitting10-zh-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3166A341399FE0EED6856D30 /* sitting10-zh-f-intro.m4a */; };
+		2BA50DCED4D6CE89F606F621 /* awareness5-zh-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7A1310168FE53C342326780 /* awareness5-zh-m-outro.m4a */; };
 		31997CB62C9EE68BC1475AAD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0474B56B3F59326744082250 /* SettingsView.swift */; };
-		34253980E0F40345096D0DB0 /* awareness10-zh-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AF142CB34452098CFD734243 /* awareness10-zh-m.m4a */; };
+		32FAFBA2BC6E4E481F6BFA36 /* meditation-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D604F40A12270A2069B28671 /* meditation-intro.m4a */; };
+		3517E1CC1F7ACBFEC7D3788E /* awareness5-zh-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73B7FC7638C09D828706ED71 /* awareness5-zh-f-intro.m4a */; };
+		36CCA5EDDB42DD4ECF1842F0 /* meditation-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 75160CE6BBD871206178CE06 /* meditation-outro.m4a */; };
+		3A50025C5A4E63F99ADEC4FE /* sitting10-en-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BBABB8E7200B8F949D79E584 /* sitting10-en-m-outro.m4a */; };
+		3A9CA066C0D30C97C25CA527 /* sitting10-en-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 40B6A490E03EB1E4FB47D19D /* sitting10-en-f-outro.m4a */; };
+		3C755BF2E7F254CE6BF7F04E /* awareness10-en-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3E7E3DE5FEC5252F089E53B9 /* awareness10-en-f-outro.m4a */; };
+		4662516B60D57F5AC1EC1300 /* awareness5-en-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 44D69EED912827ACF8D331B9 /* awareness5-en-m-outro.m4a */; };
+		484A5F94FABE6798A88B71B5 /* sitting10-en-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 006B0798F77E37D86078D2B8 /* sitting10-en-f-intro.m4a */; };
 		4CC3D2023769C89A2333C0EF /* PracticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6DF73A4841C92DB4BC71811 /* PracticeSettings.swift */; };
+		54B8BA5A62097279E0DCF889 /* awareness10-zh-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F8BFE8565C41E6F2E9A4696C /* awareness10-zh-f-outro.m4a */; };
 		566AC70393B1AC1D3027EA4A /* original-zh-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 517787806A4C5F15476AE794 /* original-zh-m-outro.m4a */; };
 		59F377C4131C42748342D492 /* original-zh-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 547F37AE591CE843A03F298E /* original-zh-f-outro.m4a */; };
 		5AB575BF0817EBF1FD515C42 /* Backdrops.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F0276850563ECB44EC6172 /* Backdrops.swift */; };
-		5DBDF1A0A8C83A67579A8785 /* awareness10-zh-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AFA23A72977EBDED23570A7A /* awareness10-zh-f.m4a */; };
 		65B622E88DE2FCAA2CBCB1D6 /* original-en-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AC95FB6C9AFF1AF4F451A48D /* original-en-m-intro.m4a */; };
 		6BD4D5AA8CAAB0AB05EB963D /* MusicSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4C0851D82B1C1E3458C919 /* MusicSources.swift */; };
-		950DD0F28B9EDFA298D2953E /* awareness5-en-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 869B793878255826C3A3EDF1 /* awareness5-en-f.m4a */; };
+		7A225877EC2AA58E79BA882E /* awareness5-en-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B55FAAEC6056C3993ADAD2FA /* awareness5-en-f-outro.m4a */; };
+		7D322743A6A2E128D954DC89 /* awareness5-en-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D2306F49AD2616448300280C /* awareness5-en-m-intro.m4a */; };
+		7DEA08D223F0BF825DB50E3A /* sitting10-en-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 77963E4A464A82D8C79923F3 /* sitting10-en-m-intro.m4a */; };
+		7E216F8372F14D22462E8657 /* awareness5-zh-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E0146D0748A7BA72661CC82C /* awareness5-zh-m-intro.m4a */; };
 		96FD51D9CC42E2598F3BF48A /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937F466F186BBC2623E90259 /* PracticeView.swift */; };
 		A583892EAAB91C93784306C2 /* original-en-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F6484D7D5948A3CB274D0CE4 /* original-en-f-intro.m4a */; };
+		AB8E3DCDF64D2E2B2E0F3214 /* awareness5-en-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FC6C6BD46742A4C3CCBE43FD /* awareness5-en-f-intro.m4a */; };
+		AD4D0A22F20837A5925A5D07 /* awareness10-en-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C957A51C9C7BB37DC5FC8CD6 /* awareness10-en-f-intro.m4a */; };
 		AEA7C9CD6D10DC11DDBA6B16 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B81482C67ABE84D5304FADF /* AboutView.swift */; };
 		B7E773E9A3F0A1374BDAE0DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 114A952DB9D0937C668A0A5A /* Assets.xcassets */; };
-		BBA1A89F05E3230B57FA910D /* awareness5-en-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 103DEF145E236CD4AF504B8F /* awareness5-en-m.m4a */; };
+		BE0125A840250DDBAB4565AE /* sitting10-zh-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E3651E221B0F86F0ACCFD706 /* sitting10-zh-m-outro.m4a */; };
+		C06D59714E73C1E223234EEB /* sitting10-zh-m-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CDF0338EAABAD8882F51AC3B /* sitting10-zh-m-intro.m4a */; };
 		C17ACB18AFE8EB09EC70B476 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25590946B5356BC89234A709 /* Theme.swift */; };
-		C5B37231BF2058D61ED4160C /* awareness10-en-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 022D31E506AFCBCF6E586516 /* awareness10-en-f.m4a */; };
-		C63097BE9E44A512AAE92D54 /* sitting10-en-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ABDEA84A94D3CEFC2AAFD3AC /* sitting10-en-f.m4a */; };
 		C6B233942E6134CB24916784 /* original-zh-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F4C7EB830E609F41E68A024B /* original-zh-f-intro.m4a */; };
-		CC2CB64F9F8C470AEA816180 /* awareness5-zh-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A447C49BE944B27AED28919F /* awareness5-zh-m.m4a */; };
-		DA6EB3E726A5C25DDE145A81 /* awareness5-zh-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DC28236BE26196CEB590CFEC /* awareness5-zh-f.m4a */; };
+		CD9E141222A3BE6CDEA307D3 /* awareness10-en-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 42F6EC913272D686DE3038EE /* awareness10-en-m-outro.m4a */; };
 		E2103BC1930EE82FEAA8E254 /* MindfulnessPracticeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21669192D2FD7A260EFFFF39 /* MindfulnessPracticeApp.swift */; };
 		E6571B0EF50B43EBCD65C257 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3230A96F94975ADF9D9F14 /* MainTabView.swift */; };
-		E87FC9CC0E0521A6CC6D1105 /* sitting10-zh-m.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FD497ACC202460574369F6DE /* sitting10-zh-m.m4a */; };
-		EA41A5B22207DFBEC7957624 /* sitting10-zh-f.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FC22EB353AA1BE2516331048 /* sitting10-zh-f.m4a */; };
+		F3484824D6FFE6177723AF84 /* PracticeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE951FF4DB297864D55788C /* PracticeUITests.swift */; };
+		F3599AA3B6E23DB4D7AF28E3 /* sitting10-zh-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 923F84A9D66AE063CE889C95 /* sitting10-zh-f-outro.m4a */; };
 		F43B97F1E2C792D8DAB95DA1 /* stillness-in-the-breath.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = CC117A17748529554A975AAA /* stillness-in-the-breath.mp3 */; };
 		F54BC1C6ECB3C4A9A078135E /* original-en-m-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 08406DDA7279199858CC3C0A /* original-en-m-outro.m4a */; };
 		F68006B24DD49DE71845A31A /* breath-between-bowls.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = DD14984604AE93751B16C173 /* breath-between-bowls.mp3 */; };
+		F710D189D8E268C3F92B898B /* awareness10-zh-f-intro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F3866ADEE4F9E340AF1F7F23 /* awareness10-zh-f-intro.m4a */; };
 		F94F1A4260839C34195141DC /* original-en-f-outro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 78B74F32FFEA232AE53CC2A2 /* original-en-f-outro.m4a */; };
 		FDEFE2328847CC70828BEB5B /* MusicPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250FA8660ABFF311E19592FB /* MusicPicker.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		2E92D7BCE37DE4FD850A000B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D04B9A05C56DA9DDE43C1B93 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 82471DEBF54321FB1DF380BE;
+			remoteInfo = MindfulnessPractice;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		022D31E506AFCBCF6E586516 /* awareness10-en-f.m4a */ = {isa = PBXFileReference; path = "awareness10-en-f.m4a"; sourceTree = "<group>"; };
+		006B0798F77E37D86078D2B8 /* sitting10-en-f-intro.m4a */ = {isa = PBXFileReference; path = "sitting10-en-f-intro.m4a"; sourceTree = "<group>"; };
 		0474B56B3F59326744082250 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		065D459C6C64BDCECACDCF51 /* awareness5-zh-f-outro.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-f-outro.m4a"; sourceTree = "<group>"; };
 		08406DDA7279199858CC3C0A /* original-en-m-outro.m4a */ = {isa = PBXFileReference; path = "original-en-m-outro.m4a"; sourceTree = "<group>"; };
 		0BC0A126CBE12C3FB013BF2B /* PracticePlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticePlayerViewModel.swift; sourceTree = "<group>"; };
-		103DEF145E236CD4AF504B8F /* awareness5-en-m.m4a */ = {isa = PBXFileReference; path = "awareness5-en-m.m4a"; sourceTree = "<group>"; };
+		0E313204AFF1F0148BDA451E /* awareness10-zh-m-outro.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-m-outro.m4a"; sourceTree = "<group>"; };
 		114A952DB9D0937C668A0A5A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1BCD38238836E4388545CC6C /* MindfulnessPracticeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MindfulnessPracticeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		21669192D2FD7A260EFFFF39 /* MindfulnessPracticeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MindfulnessPracticeApp.swift; sourceTree = "<group>"; };
 		250FA8660ABFF311E19592FB /* MusicPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPicker.swift; sourceTree = "<group>"; };
 		25590946B5356BC89234A709 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		3166A341399FE0EED6856D30 /* sitting10-zh-f-intro.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-f-intro.m4a"; sourceTree = "<group>"; };
+		3D227470BF102744580C44F5 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		3E7E3DE5FEC5252F089E53B9 /* awareness10-en-f-outro.m4a */ = {isa = PBXFileReference; path = "awareness10-en-f-outro.m4a"; sourceTree = "<group>"; };
+		40B6A490E03EB1E4FB47D19D /* sitting10-en-f-outro.m4a */ = {isa = PBXFileReference; path = "sitting10-en-f-outro.m4a"; sourceTree = "<group>"; };
+		42F6EC913272D686DE3038EE /* awareness10-en-m-outro.m4a */ = {isa = PBXFileReference; path = "awareness10-en-m-outro.m4a"; sourceTree = "<group>"; };
+		44D69EED912827ACF8D331B9 /* awareness5-en-m-outro.m4a */ = {isa = PBXFileReference; path = "awareness5-en-m-outro.m4a"; sourceTree = "<group>"; };
+		47F75C2EBE48F6D2AEE31CFC /* awareness10-zh-m-intro.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-m-intro.m4a"; sourceTree = "<group>"; };
+		48D5E67FD8DB71131DE4EB5D /* awareness10-en-m-intro.m4a */ = {isa = PBXFileReference; path = "awareness10-en-m-intro.m4a"; sourceTree = "<group>"; };
 		4B81482C67ABE84D5304FADF /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		517787806A4C5F15476AE794 /* original-zh-m-outro.m4a */ = {isa = PBXFileReference; path = "original-zh-m-outro.m4a"; sourceTree = "<group>"; };
 		547F37AE591CE843A03F298E /* original-zh-f-outro.m4a */ = {isa = PBXFileReference; path = "original-zh-f-outro.m4a"; sourceTree = "<group>"; };
 		5A1E3187FB43814B41E66F6D /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
 		63E1D8D07742980828F55AC2 /* original-zh-m-intro.m4a */ = {isa = PBXFileReference; path = "original-zh-m-intro.m4a"; sourceTree = "<group>"; };
 		6E4C0851D82B1C1E3458C919 /* MusicSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSources.swift; sourceTree = "<group>"; };
+		73B7FC7638C09D828706ED71 /* awareness5-zh-f-intro.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-f-intro.m4a"; sourceTree = "<group>"; };
+		75160CE6BBD871206178CE06 /* meditation-outro.m4a */ = {isa = PBXFileReference; path = "meditation-outro.m4a"; sourceTree = "<group>"; };
+		77963E4A464A82D8C79923F3 /* sitting10-en-m-intro.m4a */ = {isa = PBXFileReference; path = "sitting10-en-m-intro.m4a"; sourceTree = "<group>"; };
 		78B74F32FFEA232AE53CC2A2 /* original-en-f-outro.m4a */ = {isa = PBXFileReference; path = "original-en-f-outro.m4a"; sourceTree = "<group>"; };
-		869B793878255826C3A3EDF1 /* awareness5-en-f.m4a */ = {isa = PBXFileReference; path = "awareness5-en-f.m4a"; sourceTree = "<group>"; };
 		8F3230A96F94975ADF9D9F14 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		923F84A9D66AE063CE889C95 /* sitting10-zh-f-outro.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-f-outro.m4a"; sourceTree = "<group>"; };
 		937F466F186BBC2623E90259 /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
-		A447C49BE944B27AED28919F /* awareness5-zh-m.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-m.m4a"; sourceTree = "<group>"; };
-		ABDEA84A94D3CEFC2AAFD3AC /* sitting10-en-f.m4a */ = {isa = PBXFileReference; path = "sitting10-en-f.m4a"; sourceTree = "<group>"; };
+		A7A1310168FE53C342326780 /* awareness5-zh-m-outro.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-m-outro.m4a"; sourceTree = "<group>"; };
 		AC2223B9744D7100B2A08644 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		AC95FB6C9AFF1AF4F451A48D /* original-en-m-intro.m4a */ = {isa = PBXFileReference; path = "original-en-m-intro.m4a"; sourceTree = "<group>"; };
-		AF142CB34452098CFD734243 /* awareness10-zh-m.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-m.m4a"; sourceTree = "<group>"; };
-		AFA23A72977EBDED23570A7A /* awareness10-zh-f.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-f.m4a"; sourceTree = "<group>"; };
-		B02F1B7ABF69635FC669FA53 /* awareness10-en-m.m4a */ = {isa = PBXFileReference; path = "awareness10-en-m.m4a"; sourceTree = "<group>"; };
+		B55FAAEC6056C3993ADAD2FA /* awareness5-en-f-outro.m4a */ = {isa = PBXFileReference; path = "awareness5-en-f-outro.m4a"; sourceTree = "<group>"; };
 		B6DF73A4841C92DB4BC71811 /* PracticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSettings.swift; sourceTree = "<group>"; };
 		B7F0276850563ECB44EC6172 /* Backdrops.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backdrops.swift; sourceTree = "<group>"; };
+		BBABB8E7200B8F949D79E584 /* sitting10-en-m-outro.m4a */ = {isa = PBXFileReference; path = "sitting10-en-m-outro.m4a"; sourceTree = "<group>"; };
 		C627630C9131D2B31DC3C526 /* MoodAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodAnimationView.swift; sourceTree = "<group>"; };
+		C957A51C9C7BB37DC5FC8CD6 /* awareness10-en-f-intro.m4a */ = {isa = PBXFileReference; path = "awareness10-en-f-intro.m4a"; sourceTree = "<group>"; };
 		CC117A17748529554A975AAA /* stillness-in-the-breath.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "stillness-in-the-breath.mp3"; sourceTree = "<group>"; };
-		DC28236BE26196CEB590CFEC /* awareness5-zh-f.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-f.m4a"; sourceTree = "<group>"; };
+		CDE951FF4DB297864D55788C /* PracticeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeUITests.swift; sourceTree = "<group>"; };
+		CDF0338EAABAD8882F51AC3B /* sitting10-zh-m-intro.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-m-intro.m4a"; sourceTree = "<group>"; };
+		D2306F49AD2616448300280C /* awareness5-en-m-intro.m4a */ = {isa = PBXFileReference; path = "awareness5-en-m-intro.m4a"; sourceTree = "<group>"; };
+		D604F40A12270A2069B28671 /* meditation-intro.m4a */ = {isa = PBXFileReference; path = "meditation-intro.m4a"; sourceTree = "<group>"; };
 		DD14984604AE93751B16C173 /* breath-between-bowls.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breath-between-bowls.mp3"; sourceTree = "<group>"; };
-		E0CB9B4FE063C41EB7293A5B /* sitting10-en-m.m4a */ = {isa = PBXFileReference; path = "sitting10-en-m.m4a"; sourceTree = "<group>"; };
+		E0146D0748A7BA72661CC82C /* awareness5-zh-m-intro.m4a */ = {isa = PBXFileReference; path = "awareness5-zh-m-intro.m4a"; sourceTree = "<group>"; };
+		E3651E221B0F86F0ACCFD706 /* sitting10-zh-m-outro.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-m-outro.m4a"; sourceTree = "<group>"; };
 		F21AAC43ABA5C7BCD59ED183 /* MindfulnessPractice.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MindfulnessPractice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3866ADEE4F9E340AF1F7F23 /* awareness10-zh-f-intro.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-f-intro.m4a"; sourceTree = "<group>"; };
 		F4C7EB830E609F41E68A024B /* original-zh-f-intro.m4a */ = {isa = PBXFileReference; path = "original-zh-f-intro.m4a"; sourceTree = "<group>"; };
 		F6484D7D5948A3CB274D0CE4 /* original-en-f-intro.m4a */ = {isa = PBXFileReference; path = "original-en-f-intro.m4a"; sourceTree = "<group>"; };
-		FC22EB353AA1BE2516331048 /* sitting10-zh-f.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-f.m4a"; sourceTree = "<group>"; };
-		FD497ACC202460574369F6DE /* sitting10-zh-m.m4a */ = {isa = PBXFileReference; path = "sitting10-zh-m.m4a"; sourceTree = "<group>"; };
+		F8BFE8565C41E6F2E9A4696C /* awareness10-zh-f-outro.m4a */ = {isa = PBXFileReference; path = "awareness10-zh-f-outro.m4a"; sourceTree = "<group>"; };
+		FC6C6BD46742A4C3CCBE43FD /* awareness5-en-f-intro.m4a */ = {isa = PBXFileReference; path = "awareness5-en-f-intro.m4a"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -92,6 +135,7 @@
 			isa = PBXGroup;
 			children = (
 				F21AAC43ABA5C7BCD59ED183 /* MindfulnessPractice.app */,
+				1BCD38238836E4388545CC6C /* MindfulnessPracticeUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -105,17 +149,35 @@
 			path = MindfulnessPractice/Resources;
 			sourceTree = "<group>";
 		};
+		54E24660011797CC5081135B /* MindfulnessPracticeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				CDE951FF4DB297864D55788C /* PracticeUITests.swift */,
+			);
+			path = MindfulnessPracticeUITests;
+			sourceTree = "<group>";
+		};
 		5D48A5C260B6316D363755E1 /* audio */ = {
 			isa = PBXGroup;
 			children = (
-				869B793878255826C3A3EDF1 /* awareness5-en-f.m4a */,
-				103DEF145E236CD4AF504B8F /* awareness5-en-m.m4a */,
-				DC28236BE26196CEB590CFEC /* awareness5-zh-f.m4a */,
-				A447C49BE944B27AED28919F /* awareness5-zh-m.m4a */,
-				022D31E506AFCBCF6E586516 /* awareness10-en-f.m4a */,
-				B02F1B7ABF69635FC669FA53 /* awareness10-en-m.m4a */,
-				AFA23A72977EBDED23570A7A /* awareness10-zh-f.m4a */,
-				AF142CB34452098CFD734243 /* awareness10-zh-m.m4a */,
+				FC6C6BD46742A4C3CCBE43FD /* awareness5-en-f-intro.m4a */,
+				B55FAAEC6056C3993ADAD2FA /* awareness5-en-f-outro.m4a */,
+				D2306F49AD2616448300280C /* awareness5-en-m-intro.m4a */,
+				44D69EED912827ACF8D331B9 /* awareness5-en-m-outro.m4a */,
+				73B7FC7638C09D828706ED71 /* awareness5-zh-f-intro.m4a */,
+				065D459C6C64BDCECACDCF51 /* awareness5-zh-f-outro.m4a */,
+				E0146D0748A7BA72661CC82C /* awareness5-zh-m-intro.m4a */,
+				A7A1310168FE53C342326780 /* awareness5-zh-m-outro.m4a */,
+				C957A51C9C7BB37DC5FC8CD6 /* awareness10-en-f-intro.m4a */,
+				3E7E3DE5FEC5252F089E53B9 /* awareness10-en-f-outro.m4a */,
+				48D5E67FD8DB71131DE4EB5D /* awareness10-en-m-intro.m4a */,
+				42F6EC913272D686DE3038EE /* awareness10-en-m-outro.m4a */,
+				F3866ADEE4F9E340AF1F7F23 /* awareness10-zh-f-intro.m4a */,
+				F8BFE8565C41E6F2E9A4696C /* awareness10-zh-f-outro.m4a */,
+				47F75C2EBE48F6D2AEE31CFC /* awareness10-zh-m-intro.m4a */,
+				0E313204AFF1F0148BDA451E /* awareness10-zh-m-outro.m4a */,
+				D604F40A12270A2069B28671 /* meditation-intro.m4a */,
+				75160CE6BBD871206178CE06 /* meditation-outro.m4a */,
 				F6484D7D5948A3CB274D0CE4 /* original-en-f-intro.m4a */,
 				78B74F32FFEA232AE53CC2A2 /* original-en-f-outro.m4a */,
 				AC95FB6C9AFF1AF4F451A48D /* original-en-m-intro.m4a */,
@@ -124,10 +186,14 @@
 				547F37AE591CE843A03F298E /* original-zh-f-outro.m4a */,
 				63E1D8D07742980828F55AC2 /* original-zh-m-intro.m4a */,
 				517787806A4C5F15476AE794 /* original-zh-m-outro.m4a */,
-				ABDEA84A94D3CEFC2AAFD3AC /* sitting10-en-f.m4a */,
-				E0CB9B4FE063C41EB7293A5B /* sitting10-en-m.m4a */,
-				FC22EB353AA1BE2516331048 /* sitting10-zh-f.m4a */,
-				FD497ACC202460574369F6DE /* sitting10-zh-m.m4a */,
+				006B0798F77E37D86078D2B8 /* sitting10-en-f-intro.m4a */,
+				40B6A490E03EB1E4FB47D19D /* sitting10-en-f-outro.m4a */,
+				77963E4A464A82D8C79923F3 /* sitting10-en-m-intro.m4a */,
+				BBABB8E7200B8F949D79E584 /* sitting10-en-m-outro.m4a */,
+				3166A341399FE0EED6856D30 /* sitting10-zh-f-intro.m4a */,
+				923F84A9D66AE063CE889C95 /* sitting10-zh-f-outro.m4a */,
+				CDF0338EAABAD8882F51AC3B /* sitting10-zh-m-intro.m4a */,
+				E3651E221B0F86F0ACCFD706 /* sitting10-zh-m-outro.m4a */,
 			);
 			name = audio;
 			path = MindfulnessPractice/Resources/audio;
@@ -137,6 +203,7 @@
 			isa = PBXGroup;
 			children = (
 				5D48A5C260B6316D363755E1 /* audio */,
+				54E24660011797CC5081135B /* MindfulnessPracticeUITests */,
 				B7EAA87FE471B8D4258FC04A /* music */,
 				5340B8A9ED1092180D5D3F4E /* Resources */,
 				B39029E75DCA65FD99846AD8 /* Sources */,
@@ -151,6 +218,7 @@
 				B7F0276850563ECB44EC6172 /* Backdrops.swift */,
 				5A1E3187FB43814B41E66F6D /* Catalog.swift */,
 				AC2223B9744D7100B2A08644 /* FeedbackView.swift */,
+				3D227470BF102744580C44F5 /* Language.swift */,
 				8F3230A96F94975ADF9D9F14 /* MainTabView.swift */,
 				21669192D2FD7A260EFFFF39 /* MindfulnessPracticeApp.swift */,
 				C627630C9131D2B31DC3C526 /* MoodAnimationView.swift */,
@@ -197,6 +265,24 @@
 			productReference = F21AAC43ABA5C7BCD59ED183 /* MindfulnessPractice.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F4DD65564E0787812FE93CA2 /* MindfulnessPracticeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB5BC5DC4B6F556EC523CC86 /* Build configuration list for PBXNativeTarget "MindfulnessPracticeUITests" */;
+			buildPhases = (
+				783FE0C547FD11CDACD72373 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				915F1D6C4E19F12C296A59E0 /* PBXTargetDependency */,
+			);
+			name = MindfulnessPracticeUITests;
+			packageProductDependencies = (
+			);
+			productName = MindfulnessPracticeUITests;
+			productReference = 1BCD38238836E4388545CC6C /* MindfulnessPracticeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -206,6 +292,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					F4DD65564E0787812FE93CA2 = {
+						TestTargetID = 82471DEBF54321FB1DF380BE;
+					};
 				};
 			};
 			buildConfigurationList = 7E510A356BD71814CEDFD1AF /* Build configuration list for PBXProject "MindfulnessPractice" */;
@@ -223,6 +312,7 @@
 			projectRoot = "";
 			targets = (
 				82471DEBF54321FB1DF380BE /* MindfulnessPractice */,
+				F4DD65564E0787812FE93CA2 /* MindfulnessPracticeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -233,15 +323,25 @@
 			buildActionMask = 2147483647;
 			files = (
 				B7E773E9A3F0A1374BDAE0DE /* Assets.xcassets in Resources */,
-				C5B37231BF2058D61ED4160C /* awareness10-en-f.m4a in Resources */,
-				1A927A2084A1C747F6290716 /* awareness10-en-m.m4a in Resources */,
-				5DBDF1A0A8C83A67579A8785 /* awareness10-zh-f.m4a in Resources */,
-				34253980E0F40345096D0DB0 /* awareness10-zh-m.m4a in Resources */,
-				950DD0F28B9EDFA298D2953E /* awareness5-en-f.m4a in Resources */,
-				BBA1A89F05E3230B57FA910D /* awareness5-en-m.m4a in Resources */,
-				DA6EB3E726A5C25DDE145A81 /* awareness5-zh-f.m4a in Resources */,
-				CC2CB64F9F8C470AEA816180 /* awareness5-zh-m.m4a in Resources */,
+				AD4D0A22F20837A5925A5D07 /* awareness10-en-f-intro.m4a in Resources */,
+				3C755BF2E7F254CE6BF7F04E /* awareness10-en-f-outro.m4a in Resources */,
+				23A04EEC728BDDCD519DE440 /* awareness10-en-m-intro.m4a in Resources */,
+				CD9E141222A3BE6CDEA307D3 /* awareness10-en-m-outro.m4a in Resources */,
+				F710D189D8E268C3F92B898B /* awareness10-zh-f-intro.m4a in Resources */,
+				54B8BA5A62097279E0DCF889 /* awareness10-zh-f-outro.m4a in Resources */,
+				1DD757B598FEE702D68670F1 /* awareness10-zh-m-intro.m4a in Resources */,
+				22F0357F4230D4387E1F0CD2 /* awareness10-zh-m-outro.m4a in Resources */,
+				AB8E3DCDF64D2E2B2E0F3214 /* awareness5-en-f-intro.m4a in Resources */,
+				7A225877EC2AA58E79BA882E /* awareness5-en-f-outro.m4a in Resources */,
+				7D322743A6A2E128D954DC89 /* awareness5-en-m-intro.m4a in Resources */,
+				4662516B60D57F5AC1EC1300 /* awareness5-en-m-outro.m4a in Resources */,
+				3517E1CC1F7ACBFEC7D3788E /* awareness5-zh-f-intro.m4a in Resources */,
+				1CF91236D6624BEF8953F23C /* awareness5-zh-f-outro.m4a in Resources */,
+				7E216F8372F14D22462E8657 /* awareness5-zh-m-intro.m4a in Resources */,
+				2BA50DCED4D6CE89F606F621 /* awareness5-zh-m-outro.m4a in Resources */,
 				F68006B24DD49DE71845A31A /* breath-between-bowls.mp3 in Resources */,
+				32FAFBA2BC6E4E481F6BFA36 /* meditation-intro.m4a in Resources */,
+				36CCA5EDDB42DD4ECF1842F0 /* meditation-outro.m4a in Resources */,
 				A583892EAAB91C93784306C2 /* original-en-f-intro.m4a in Resources */,
 				F94F1A4260839C34195141DC /* original-en-f-outro.m4a in Resources */,
 				65B622E88DE2FCAA2CBCB1D6 /* original-en-m-intro.m4a in Resources */,
@@ -250,10 +350,14 @@
 				59F377C4131C42748342D492 /* original-zh-f-outro.m4a in Resources */,
 				22DC2FE5B44B510DD591A581 /* original-zh-m-intro.m4a in Resources */,
 				566AC70393B1AC1D3027EA4A /* original-zh-m-outro.m4a in Resources */,
-				C63097BE9E44A512AAE92D54 /* sitting10-en-f.m4a in Resources */,
-				2755D66F8BFA6F6DACDB81C7 /* sitting10-en-m.m4a in Resources */,
-				EA41A5B22207DFBEC7957624 /* sitting10-zh-f.m4a in Resources */,
-				E87FC9CC0E0521A6CC6D1105 /* sitting10-zh-m.m4a in Resources */,
+				484A5F94FABE6798A88B71B5 /* sitting10-en-f-intro.m4a in Resources */,
+				3A9CA066C0D30C97C25CA527 /* sitting10-en-f-outro.m4a in Resources */,
+				7DEA08D223F0BF825DB50E3A /* sitting10-en-m-intro.m4a in Resources */,
+				3A50025C5A4E63F99ADEC4FE /* sitting10-en-m-outro.m4a in Resources */,
+				2AA95486EDE93ECC4FBFE568 /* sitting10-zh-f-intro.m4a in Resources */,
+				F3599AA3B6E23DB4D7AF28E3 /* sitting10-zh-f-outro.m4a in Resources */,
+				C06D59714E73C1E223234EEB /* sitting10-zh-m-intro.m4a in Resources */,
+				BE0125A840250DDBAB4565AE /* sitting10-zh-m-outro.m4a in Resources */,
 				F43B97F1E2C792D8DAB95DA1 /* stillness-in-the-breath.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -269,6 +373,7 @@
 				5AB575BF0817EBF1FD515C42 /* Backdrops.swift in Sources */,
 				28314667A1BE8619C8BC2786 /* Catalog.swift in Sources */,
 				0CEF8665638170BB2C521658 /* FeedbackView.swift in Sources */,
+				234824B56D29AF6EE0CB4E0F /* Language.swift in Sources */,
 				E6571B0EF50B43EBCD65C257 /* MainTabView.swift in Sources */,
 				E2103BC1930EE82FEAA8E254 /* MindfulnessPracticeApp.swift in Sources */,
 				00B849A3589A64A7AB1B348B /* MoodAnimationView.swift in Sources */,
@@ -282,9 +387,42 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		783FE0C547FD11CDACD72373 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3484824D6FFE6177723AF84 /* PracticeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		915F1D6C4E19F12C296A59E0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 82471DEBF54321FB1DF380BE /* MindfulnessPractice */;
+			targetProxy = 2E92D7BCE37DE4FD850A000B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0306612554BEB4B186FE6C07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.mindfulnesspractice.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MindfulnessPractice;
+			};
+			name = Release;
+		};
 		269A9252E55E0762420F7153 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -335,7 +473,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2612241730;
+				CURRENT_PROJECT_VERSION = 2612252030;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -354,7 +492,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -400,7 +538,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2612241730;
+				CURRENT_PROJECT_VERSION = 2612252030;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -413,7 +551,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -440,6 +578,23 @@
 			};
 			name = Debug;
 		};
+		D24CBE94883457C562621F8E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.alfredang.mindfulnesspractice.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MindfulnessPractice;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -457,6 +612,15 @@
 			buildConfigurations = (
 				BCEAB0E1F342CCAAF85DC783 /* Debug */,
 				269A9252E55E0762420F7153 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FB5BC5DC4B6F556EC523CC86 /* Build configuration list for PBXNativeTarget "MindfulnessPracticeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D24CBE94883457C562621F8E /* Debug */,
+				0306612554BEB4B186FE6C07 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

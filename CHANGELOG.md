@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4] - 2026-12-25
+- New Meditation practices without narration: 10, 20, 30 and 60 minutes, so you can build up step by step. A soft bell opens and closes each one, and the music note turns the music on or off
+- The clock now works for every practice, even while it is running
+- Choose a Chinese voice and the whole app changes to Chinese
+- Shorter practice names that show the length, such as Breathing - 10 mins
+- Zen Mindfulness Practice is now LahLah Zen, with a new lotus icon
+
 ## [1.3] - 2026-12-25
 - Zen Mindfulness Practice is now LahLah Zen, with a new lotus icon that matches the LahLah family of apps
 - Your settings and imported music are kept

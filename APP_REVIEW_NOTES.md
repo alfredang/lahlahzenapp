@@ -35,6 +35,9 @@ Steps to reproduce the background audio:
 4. The guided meditation voiceover continues to play in the background, and appears in the
    Lock Screen / Control Center Now Playing controls.
 
+The Meditation practices (10 to 60 minutes, no narration) use the same feature: background
+music plays during the sit and a closing bell sounds at the end while the device is locked.
+
 Users may optionally layer their own song from the Music library, which likewise continues
 in the background. A screen recording on a physical device demonstrating background
 playback is available on request.

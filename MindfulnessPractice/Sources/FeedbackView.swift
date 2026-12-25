@@ -3,6 +3,8 @@ import SwiftUI
 /// Feedback tab — a Title + Message form that opens WhatsApp (web fallback if not
 /// installed) to the Tertiary Infotech number with the composed note pre-filled.
 struct FeedbackView: View {
+    var lang: AppLanguage = .en
+
     /// Singapore number, country code included, no "+"/spaces — +65 8866 6375.
     private let whatsAppNumber = "6588666375"
 
@@ -21,16 +23,16 @@ struct FeedbackView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Feedback")
+                    Text(lang.t("Feedback", "反馈"))
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(Theme.ink)
 
-                    Text("Tell us what you love or what we can improve — your note opens in WhatsApp ready to send.")
+                    Text(lang.t("Tell us what you love or what we can improve — your note opens in WhatsApp ready to send.", "告诉我们你喜欢什么，或哪里可以做得更好。你的留言会在 WhatsApp 中打开，直接发送即可。"))
                         .font(.callout)
                         .foregroundStyle(Theme.mutedInk)
 
-                    fieldLabel("Title")
-                    TextField("", text: $title, prompt: Text("A short subject").foregroundStyle(Theme.mutedInk))
+                    fieldLabel(lang.t("Title", "标题"))
+                    TextField("", text: $title, prompt: Text(lang.t("A short subject", "简短的标题")).foregroundStyle(Theme.mutedInk))
                         .textInputAutocapitalization(.sentences)
                         .foregroundStyle(Theme.ink)
                         .padding(14)
@@ -38,10 +40,10 @@ struct FeedbackView: View {
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
 
-                    fieldLabel("Message")
+                    fieldLabel(lang.t("Message", "内容"))
                     ZStack(alignment: .topLeading) {
                         if message.isEmpty {
-                            Text("Share your thoughts…")
+                            Text(lang.t("Share your thoughts…", "说说你的想法…"))
                                 .foregroundStyle(Theme.mutedInk)
                                 .padding(.horizontal, 18)
                                 .padding(.vertical, 22)
@@ -60,7 +62,7 @@ struct FeedbackView: View {
                     Button(action: send) {
                         HStack(spacing: 9) {
                             Image(systemName: "paperplane.fill")
-                            Text("Send via WhatsApp")
+                            Text(lang.t("Send via WhatsApp", "通过 WhatsApp 发送"))
                                 .fontWeight(.semibold)
                         }
                         .font(.system(.body, design: .rounded))
@@ -74,7 +76,7 @@ struct FeedbackView: View {
                     .padding(.top, 6)
 
                     if showError {
-                        Text("Couldn’t open WhatsApp on this device.")
+                        Text(lang.t("Couldn’t open WhatsApp on this device.", "无法在此设备上打开 WhatsApp。"))
                             .font(.footnote)
                             .foregroundStyle(Theme.mutedInk)
                             .frame(maxWidth: .infinity, alignment: .center)

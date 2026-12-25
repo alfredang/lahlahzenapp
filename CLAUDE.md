@@ -11,20 +11,24 @@ Start) and Pause ⇄ Resume. Audio **continues when the phone locks / the
 app is backgrounded** (`UIBackgroundModes: audio`); playback is scheduled on the audio-device
 clock (`play(atTime:)`) so it never depends on a foreground `Timer`.
 
-There are **4 guided sessions × 4 voices** (20 bundled `.m4a` files in `Resources/audio/`):
+**Practices** (`Catalog.swift`; titles are always "Name - N mins", from the chosen length):
 
-- Sessions: `original` ("Mindfulness Practice", **flexible** 5/10/15/20 min), `awareness10`
-  (Trinh Mai, ~8 min, fixed), `awareness5` (Heidi, ~5 min, fixed) and `sitting10` ("Just
-  Sitting", ~10.5 min, fixed, timeline-placed sections + closing bell). See `Catalog.swift`.
-- Voices: `en-f` (English female, neural), `en-m` (English male, neural), `zh-f` (中文 female,
-  Apple TTS), `zh-m` (中文 male, Apple TTS).
+- Guided, with a clip pair per voice: `original` (Mindfulness), `awareness10` + `awareness5` (Breathing),
+  `sitting10` (Sitting).
+- `meditation10/20/30/60` (Meditation): no narration, only an opening and a closing bell (`meditation-intro` /
+  `-outro`). They share clips, so changing between them never interrupts a running session.
+- Voices: `en-f`, `en-m` (English, neural), `zh-f`, `zh-m` (中文, Apple TTS).
 
-The **flexible** session uses two clips per voice (`<id>-<voice>-intro` + `-outro`); the app
-schedules a variable silence between them so the closing "wake-up" always lands exactly at the
-chosen length. **Fixed** sessions are a single pre-paced clip (length = the file's duration).
+Every practice is an `-intro` + `-outro` clip pair; the app schedules a variable silence between them so the
+closing always lands exactly at the chosen length. The **clock** offers `lengthOptions`: an option may belong to
+a sibling practice (Breathing 5 min = `awareness5`, each Meditation length is its own practice).
 
-Top nav (Practice screen): session picker, length picker (flexible only), backdrop picker and a
-**music-note "Music only" toggle** (`PracticeSettings.musicOnly`): narration is muted (kept running
+**Language** (`Language.swift`): the UI is Chinese while a 中文 voice is selected, else English. Every on-screen
+string goes through `lang.t("English", "中文")`; never add a bare string.
+
+Top nav (Practice screen): practice picker, clock, backdrop picker and a **music note**. In Meditation it turns
+the background music on or off (`musicEnabled`); in guided practices it is the **"Music only" toggle**
+(`PracticeSettings.musicOnly`): narration is muted (kept running
 silently so it can be switched back mid-session) and the soundtrack plays alone at a fuller level.
 Music under the narration is the separate Settings "Play background music" toggle. The **Settings** tab holds voice, a live 6-backdrop grid, and
 background music: **on by default** with two bundled soundtracks (`Resources/music/*.mp3`), plus a
@@ -40,8 +44,7 @@ Renamed from "Zen Mindfulness Practice" to **LahLah Zen** in 1.3 (25 Dec 2026), 
 (`lahlahzenapp`; `mindfulnessapp` is a symlink to it) and the repo (`alfredang/lahlahzenapp`; Android is
 `alfredang/lahlahzenapp_android`). Only what people see changed: keep the bundle ID
 `com.alfredang.mindfulnesspractice`, the Xcode target `MindfulnessPractice`, the profile name
-"Mindfulness App Store" and every `pref.*` key. "Mindfulness Practice" is still the name of the first
-*session*, not of the app.
+"Mindfulness App Store" and every `pref.*` key. The first practice is "Mindfulness".
 
 `swift scripts/icon/make_icon.swift` draws the LahLah family icon (paper, white disc, ember ring, lotus)
 for iOS, Android and Google Play. Edit the script, not the PNGs.
@@ -55,7 +58,7 @@ new scripts clone it), male is cloned from a `say` reference. Chinese uses macOS
 Eddy) with translations embedded in the script. Calming polish (slow + warm + reverb) is applied
 in ffmpeg. The bell is synthesised (`bell_wav`, numpy/scipy) and mixed in **after** mastering.
 `python3 scripts/generate_audio.py <session> --force` rebuilds one session; TTS chunks are cached
-by text hash in `build/audiowork`. Gotcha: pocket-tts writes streaming WAVs whose header claims
+by text hash in `build/audiowork`; un-split recordings are in `build/audiowork/full`, and `split_clip` cuts them into intro + outro. Gotcha: pocket-tts writes streaming WAVs whose header claims
 1e9 frames — `wav_dur` caps by file size; never trust `nframes`. Requires `pocket-tts`, `ffmpeg`,
 macOS `say`, numpy + scipy.
 
@@ -73,8 +76,8 @@ xcodebuild -project MindfulnessPractice.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-There are no tests, lint config, or package manager — it is a pure SwiftUI app with no
-third-party dependencies. Source of truth for version/build/bundle id is `project.yml`
+UI tests are in `MindfulnessPracticeUITests/` (scheme action `test`); `testStoreScreenshots` attaches the App Store
+shots. No lint config or package manager: a pure SwiftUI app with no third-party dependencies. Source of truth for version/build/bundle id is `project.yml`
 (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`, `PRODUCT_BUNDLE_IDENTIFIER`).
 
 ## Architecture
@@ -84,15 +87,14 @@ Swift files under `MindfulnessPractice/Sources/`:
 - **MindfulnessPracticeApp.swift** — `@main` entry; one `WindowGroup` hosting `MainTabView`.
 - **MainTabView.swift** — bottom-tab nav (Practice / Settings / Feedback / About). Owns the
   single `@StateObject PracticeSettings` and injects it as an `.environmentObject`.
-- **Catalog.swift** — the static data model: `MeditationSession` (with `SessionLengthMode`
-  `.flexible`/`.fixed`) and `Voice`, plus the `Catalog` lists. Audio is resolved by name here.
+- **Catalog.swift** — the static data model: `MeditationSession`, `LengthOption` and `Voice`, plus the `Catalog` lists. Audio is resolved by name here.
 - **PracticeSettings.swift** — `@MainActor ObservableObject` persisting all user choices
   (session, voice, length, music enabled/volume/title/persistentID) to `UserDefaults`.
 - **PracticeView.swift** — Practice UI: top-nav controls (session, length, backdrop, music
   toggle), header, the `BackdropView`, scrubber + transport (Start⇄Stop, Pause⇄Resume). Reacts to settings via
   `.onChange` → `viewModel.load(...)` / `applyMusic(...)`.
-- **PracticePlayerViewModel.swift** — `@MainActor ObservableObject`. Loads the intro (+ optional
-  outro) `AVAudioPlayer` for the current session/voice and an optional looping music player.
+- **PracticePlayerViewModel.swift** — `@MainActor ObservableObject`. Loads the intro + outro
+  `AVAudioPlayer`s for the current session/voice, a looping silent keep-alive player (long quiet sits) and an optional looping music player.
   `schedule(from:)` starts every clip on the shared **device clock** so the session (incl. the
   scheduled outro) survives backgrounding; a 0.2s `Timer` only drives the on-screen scrubber.
   Handles audio-session interruptions (auto-pause / resume). `musicLevel` scales the 0…1 user
@@ -124,7 +126,7 @@ the repo root (template: `.claude/skills/app-store-submission/.env.example`). Th
 account-deletion (5.1.1(v)) rejection rule does not apply; App Store screenshots must be real
 captures of the practice screen.
 
-**Local release (used for 1.2 and 1.3; needs Xcode 27).** Archive with `CODE_SIGNING_ALLOWED=NO`, ad-hoc sign the
+**Local release (used since 1.2; needs Xcode 27).** Archive with `CODE_SIGNING_ALLOWED=NO`, ad-hoc sign the
 archived app with its real entitlements, then export with `ExportOptions.local.plist` (profile "LahLah Zen App
 Store", certificate F898BZM6LL in `tia-signing.keychain-db`). `ExportOptions.plist` and the "Mindfulness App Store"
 profile are for CI only. Commit the release with `[skip ci]`: otherwise the push builds again and replaces the

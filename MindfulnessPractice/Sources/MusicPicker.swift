@@ -6,6 +6,7 @@ import MediaPlayer
 /// the choice later) and playable file URL (nil for tracks with no local/owned
 /// asset, e.g. DRM-protected Apple Music that hasn't been downloaded).
 struct MusicPicker: UIViewControllerRepresentable {
+    var language: AppLanguage = .en
     var onPick: (_ title: String, _ persistentID: UInt64, _ url: URL?) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -13,7 +14,7 @@ struct MusicPicker: UIViewControllerRepresentable {
         let picker = MPMediaPickerController(mediaTypes: .music)
         picker.allowsPickingMultipleItems = false
         picker.showsCloudItems = true
-        picker.prompt = "Choose background music for your session"
+        picker.prompt = language.t("Choose background music for your session", "为练习选择背景音乐")
         picker.delegate = context.coordinator
         return picker
     }
@@ -28,7 +29,7 @@ struct MusicPicker: UIViewControllerRepresentable {
 
         func mediaPicker(_ mediaPicker: MPMediaPickerController, didPickMediaItems collection: MPMediaItemCollection) {
             let item = collection.items.first
-            let title = item?.title ?? "Background music"
+            let title = item?.title ?? parent.language.t("Background music", "背景音乐")
             parent.onPick(title, item?.persistentID ?? 0, item?.assetURL)
             parent.dismiss()
         }

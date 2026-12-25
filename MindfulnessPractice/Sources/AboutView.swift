@@ -3,6 +3,8 @@ import SwiftUI
 /// About tab — app summary, developer (Tertiary Infotech Academy) with a website
 /// link, the privacy and terms pages, and the build version. Styled to match the app's zen palette.
 struct AboutView: View {
+    var lang: AppLanguage = .en
+
     private let developerURL = URL(string: "https://www.tertiaryinfotech.com")!
     private let privacyURL = URL(string: "https://www.tertiaryinfotech.com/privacy")!
     private let termsURL = URL(string: "https://www.tertiaryinfotech.com/terms")!
@@ -20,7 +22,7 @@ struct AboutView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text("About")
+                    Text(lang.t("About", "关于"))
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(Theme.ink)
 
@@ -29,13 +31,15 @@ struct AboutView: View {
                             Text("LahLah Zen")
                                 .font(.system(.title3, design: .rounded).weight(.bold))
                                 .foregroundStyle(Theme.ink)
-                            Text("A quiet space for guided breath meditation. Press play, follow the soothing voice and the gently breathing light, and let each session bring you back to calm — choose your length, a calming animated background, and soft background music — our own soundtracks or your own songs.")
+                            Text(lang.t(
+                                "A quiet space for breath meditation. Follow a soothing voice, or sit in silence from 10 up to 60 minutes and let a soft bell close your practice. Choose your length, a calming animated background, and soft background music — our own soundtracks or your own songs.",
+                                "一处安静的呼吸冥想空间。你可以跟随舒缓的引导，也可以静默冥想，从 10 分钟逐步延长到 60 分钟，由柔和的钟声结束练习。你还可以选择练习时长、宁静的动态背景和轻柔的背景音乐——使用内置配乐或你自己的歌曲。"))
                                 .font(.callout)
                                 .foregroundStyle(Theme.mutedInk)
                         }
                     }
 
-                    section("Developer") {
+                    section(lang.t("Developer", "开发者")) {
                         card {
                             VStack(alignment: .leading, spacing: 0) {
                                 HStack(spacing: 12) {
@@ -52,16 +56,18 @@ struct AboutView: View {
 
                                 linkRow("globe", "tertiaryinfotech.com", developerURL)
                                 Divider().overlay(Color.white.opacity(0.12))
-                                linkRow("lock.fill", "Privacy Policy", privacyURL)
+                                linkRow("lock.fill", lang.t("Privacy Policy", "隐私政策"), privacyURL)
                                 Divider().overlay(Color.white.opacity(0.12))
-                                linkRow("doc.text.fill", "Terms of Use", termsURL)
+                                linkRow("doc.text.fill", lang.t("Terms of Use", "使用条款"), termsURL)
                             }
                         }
                     }
 
-                    section("About") {
+                    section(lang.t("About", "关于")) {
                         card {
-                            Text("Narration is generated on-device with neural text-to-speech and warmed for calm. No login, no accounts, no data collection — everything plays locally on your iPhone.")
+                            Text(lang.t(
+                                "Narration is generated on-device with neural text-to-speech and warmed for calm. No login, no accounts, no data collection — everything plays locally on your iPhone.",
+                                "旁白由神经网络语音合成技术生成，并经过柔和处理。无需登录，无需账号，不收集任何数据——一切都在你的 iPhone 上本地播放。"))
                                 .font(.callout)
                                 .foregroundStyle(Theme.mutedInk)
                                 .padding(.vertical, 2)
@@ -70,7 +76,7 @@ struct AboutView: View {
 
                     card {
                         HStack {
-                            Text("Version")
+                            Text(lang.t("Version", "版本"))
                                 .font(.system(.body, design: .rounded))
                                 .foregroundStyle(Theme.ink)
                             Spacer()

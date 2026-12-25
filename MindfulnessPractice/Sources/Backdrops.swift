@@ -7,14 +7,14 @@ enum Backdrop: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
+    func title(in language: AppLanguage) -> String {
         switch self {
-        case .aurora: "Aurora"
-        case .breathingOrb: "Breathing Orb"
-        case .ripples: "Ripples"
-        case .starryNight: "Starry Night"
-        case .oceanWaves: "Ocean Waves"
-        case .fireflies: "Fireflies"
+        case .aurora: language.t("Aurora", "极光")
+        case .breathingOrb: language.t("Breathing Orb", "呼吸光球")
+        case .ripples: language.t("Ripples", "涟漪")
+        case .starryNight: language.t("Starry Night", "星空")
+        case .oceanWaves: language.t("Ocean Waves", "海浪")
+        case .fireflies: language.t("Fireflies", "萤火虫")
         }
     }
 

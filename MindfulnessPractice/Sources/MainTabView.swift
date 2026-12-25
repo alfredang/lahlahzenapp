@@ -4,21 +4,24 @@ import SwiftUI
 struct MainTabView: View {
     @StateObject private var settings = PracticeSettings()
 
+    private var lang: AppLanguage { settings.language }
+
     var body: some View {
         TabView {
             PracticeView()
-                .tabItem { Label("Practice", systemImage: "leaf.fill") }
+                .tabItem { Label(lang.t("Practice", "练习"), systemImage: "leaf.fill") }
 
             SettingsView()
-                .tabItem { Label("Settings", systemImage: "slider.horizontal.3") }
+                .tabItem { Label(lang.t("Settings", "设置"), systemImage: "slider.horizontal.3") }
 
-            FeedbackView()
-                .tabItem { Label("Feedback", systemImage: "bubble.left.and.bubble.right.fill") }
+            FeedbackView(lang: lang)
+                .tabItem { Label(lang.t("Feedback", "反馈"), systemImage: "bubble.left.and.bubble.right.fill") }
 
-            AboutView()
-                .tabItem { Label("About", systemImage: "info.circle.fill") }
+            AboutView(lang: lang)
+                .tabItem { Label(lang.t("About", "关于"), systemImage: "info.circle.fill") }
         }
         .environmentObject(settings)
+        .environment(\.locale, lang.locale)
         .tint(Theme.accent)
         .preferredColorScheme(.dark)
     }

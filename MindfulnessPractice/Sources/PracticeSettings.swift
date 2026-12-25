@@ -8,8 +8,8 @@ final class PracticeSettings: ObservableObject {
 
     @Published var sessionId: String { didSet { defaults.set(sessionId, forKey: K.session) } }
     @Published var voiceId: String { didSet { defaults.set(voiceId, forKey: K.voice) } }
-    /// Chosen length (seconds) for the flexible session.
-    @Published var sessionLength: Double { didSet { defaults.set(sessionLength, forKey: K.length) } }
+    /// Chosen length (seconds) per practice id. Missing = the practice's default (see `length(of:)`).
+    @Published private var lengths: [String: Double] { didSet { defaults.set(lengths, forKey: K.lengths) } }
     /// `Backdrop.rawValue` of the animated background behind the practice screen.
     @Published var backdropId: String { didSet { defaults.set(backdropId, forKey: K.backdrop) } }
 
@@ -30,14 +30,19 @@ final class PracticeSettings: ObservableObject {
 
     var session: MeditationSession { Catalog.session(sessionId) }
     var voice: Voice { Catalog.voice(voiceId) }
+    /// The whole app follows the narration voice's language.
+    var language: AppLanguage { voice.language }
+    var sessionLength: Double { length(of: session) }
     var backdrop: Backdrop { Backdrop(rawValue: backdropId) ?? .aurora }
     var hasLibrarySong: Bool { musicPersistentID != 0 && musicTitle != nil }
 
     init() {
         sessionId = defaults.string(forKey: K.session) ?? Catalog.sessions[0].id
         voiceId = defaults.string(forKey: K.voice) ?? Catalog.voices[0].id
-        let storedLen = defaults.double(forKey: K.length)
-        sessionLength = storedLen > 0 ? storedLen : 10 * 60
+        // Up to 1.3 there was one length, used by the first practice only.
+        let oldLength = defaults.double(forKey: K.length)
+        lengths = defaults.dictionary(forKey: K.lengths) as? [String: Double]
+            ?? (oldLength > 0 ? ["original": oldLength] : [:])
         backdropId = defaults.string(forKey: K.backdrop) ?? Backdrop.aurora.rawValue
         // Music is on by default now that the app ships its own soundtracks.
         musicEnabled = defaults.object(forKey: K.musicOn) as? Bool ?? true
@@ -52,6 +57,25 @@ final class PracticeSettings: ObservableObject {
         musicChoiceKey = defaults.string(forKey: K.musicChoice)
             ?? (pid != 0 ? MusicChoice.library.key : MusicChoice.default.key)
         importedMusic = ImportedMusic.list()
+    }
+
+    // MARK: - Length (the clock)
+
+    /// The chosen length of a practice: 10 minutes until the user picks another, or the
+    /// practice's own length when it only has one.
+    func length(of session: MeditationSession) -> Double {
+        let own = session.ownLengths
+        if let chosen = lengths[session.id], own.contains(chosen) { return chosen }
+        return own.contains(10 * 60) ? 10 * 60 : own[0]
+    }
+
+    /// The clock's selection. Setting it may switch to the practice that has that length.
+    var lengthOption: LengthOption {
+        get { LengthOption(sessionId, minutes: sessionLength / 60) }
+        set {
+            lengths[newValue.sessionId] = newValue.seconds
+            if newValue.sessionId != sessionId { sessionId = newValue.sessionId }
+        }
     }
 
     // MARK: - Background music
@@ -77,9 +101,9 @@ final class PracticeSettings: ObservableObject {
         switch choice {
         case .bundled(let id):
             let track = Catalog.bundledTracks.first { $0.id == id } ?? Catalog.bundledTracks[0]
-            return ResolvedMusic(key: choice.key, title: track.title, url: track.url)
+            return ResolvedMusic(key: choice.key, title: track.title(in: language), url: track.url)
         case .library:
-            return ResolvedMusic(key: choice.key, title: musicTitle ?? "Library song",
+            return ResolvedMusic(key: choice.key, title: musicTitle ?? language.t("Library song", "音乐库歌曲"),
                                  url: MusicLibrary.assetURL(forPersistentID: musicPersistentID))
         case .file(let name):
             return ResolvedMusic(key: choice.key, title: ImportedMusic.title(for: name),
@@ -111,6 +135,7 @@ final class PracticeSettings: ObservableObject {
         var lastImported: String?
         for url in urls {
             do { lastImported = try ImportedMusic.importFile(from: url) }
+            catch let error as ImportedMusic.ImportError { failures.append(error.message(in: language)) }
             catch { failures.append(error.localizedDescription) }
         }
         refreshImportedMusic()
@@ -133,7 +158,8 @@ final class PracticeSettings: ObservableObject {
     private enum K {
         static let session = "pref.sessionId"
         static let voice = "pref.voiceId"
-        static let length = "pref.sessionLength"
+        static let length = "pref.sessionLength"   // up to 1.3
+        static let lengths = "pref.lengths"
         static let backdrop = "pref.backdrop"
         static let musicOn = "pref.musicEnabled"
         static let musicOnly = "pref.musicOnly"
